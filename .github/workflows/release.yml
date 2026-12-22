@@ -1,0 +1,46 @@
+name: Release gem
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gem
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0.10'
+          rubygems: latest
+          bundler-cache: true
+      - name: Run the default task
+        run: bundle exec rake
+      - name: Check tag matches gem version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version=$(ruby -r ./lib/rubygems/gcp/version -e 'print Gem::GCP::VERSION')
+          if [ "$RELEASE_TAG" != "v${version}" ]; then
+            echo "::error::Release tag must match version.rb (v${version})."
+            exit 1
+          fi
+      - name: Publish to RubyGems.org
+        uses: rubygems/release-gem@v1

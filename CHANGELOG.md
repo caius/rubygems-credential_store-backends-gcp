@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- Add release pipeline with secure publishing
 - Remove "does not work" from working gem's documentation
 
 ## [0.2.0] - 2026-12-22
