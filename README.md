@@ -18,7 +18,33 @@ gem install rubygems-credential_store-backends-gcp
 
 ## Usage
 
-TODO: Write usage instructions here
+ℹ️ Make sure you're running rubygems and/or bundler 4.1 or the credentials store isn't supported.
+
+Make sure `gcloud` cli is installed and authenticated locally - if you're getting auth errors check `gcloud auth login` works for you first.
+
+To setup `bundler` to use it:
+
+```shell
+bundle config set credential_store.europe-west2-ruby.pkg.dev gcp
+```
+
+The Gemfile can then be scoped to your private registry and the authentication will get picked up automagically and Just Work™ (or should do.)
+
+```ruby
+source "https://rubygems.org/"
+
+source "https://REGION-ruby.pkg-dev/PROJECT/REGISTRY" do
+  gem "your-gem"
+end
+```
+
+You can also use it for `gem push`, but not normal downloads.
+
+```sh
+RUBYGEMS_CREDENTIAL_STORE=gcp gem push your-gem.gem --host https://REGION-ruby.pkg-dev/PROJECT/REGISTRY`
+```
+
+You can enable that permanently by adding `:credential_store: gcp` to your `~/.gemrc`.
 
 ## Development
 
