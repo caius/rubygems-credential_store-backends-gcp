@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Remove "does not work" from working gem's documentation
+
 ## [0.2.0] - 2026-12-22
 
 - Implement initial version shelling out to gcloud Just In Time

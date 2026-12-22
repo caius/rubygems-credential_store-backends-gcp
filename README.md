@@ -1,7 +1,5 @@
 # Rubygems::CredentialStore::Backends::GCP
 
-:warning: Nothing works yet.
-
 ## Installation
 
 Install the gem and add to the application's Gemfile by executing:
