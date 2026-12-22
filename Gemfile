@@ -10,6 +10,8 @@ gem "bundler", ">= 4.1"
 gem "irb"
 gem "rake", ">= 13.0"
 
+gem "climate_control"
 gem "rspec"
+gem "webrick"
 
 gem "standard"
