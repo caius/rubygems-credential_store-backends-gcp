@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Attempt to fix release pipeline
+
 ## [0.3.0] - 2026-12-22
 
 - Add release pipeline with secure publishing
